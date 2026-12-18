@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Zig
+        uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+
+      - name: Run Zig unit tests
+        run: zig build test
+
+      - name: Run native campaign solver
+        run: zig build run
+
+      - name: Build WebAssembly core
+        run: zig build wasm
+
+      - name: Verify WASM artifact
+        run: test -s web/apogee.wasm && ls -lh web/apogee.wasm

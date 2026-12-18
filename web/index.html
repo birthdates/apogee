@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apogee — Orbital Artillery</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>APOGEE</h1>
+        <span class="tag">ZIG + WASM</span>
+      </div>
+      <div class="hud-pills">
+        <div class="pill"><span class="k">SECTOR</span><span id="hud-sector" class="v">1</span></div>
+        <div class="pill"><span class="k">TARGETS</span><span id="hud-targets" class="v">1</span></div>
+        <div class="pill"><span class="k">SHOTS</span><span id="hud-shots" class="v">0 / 1</span></div>
+        <div class="pill"><span class="k">SCORE</span><span id="hud-score" class="v">0</span></div>
+      </div>
+      <div class="actions">
+        <button id="btn-sound" class="btn ghost" title="Toggle Audio">AUDIO ON</button>
+        <button id="btn-sandbox" class="btn ghost" title="Toggle Sandbox Placement">SANDBOX</button>
+        <button id="btn-hint" class="btn ghost" title="Compute RK4 Solution">AUTO-AIM</button>
+        <button id="btn-reset" class="btn ghost" title="Reset Sector">RESET</button>
+        <button id="btn-next" class="btn primary">NEXT SECTOR</button>
+      </div>
+    </header>
+
+    <main class="stage-wrap">
+      <canvas id="game" width="1280" height="720"></canvas>
+
+      <div id="overlay" class="overlay hidden">
+        <div class="modal">
+          <div class="modal-eyebrow">SECTOR CLEARED</div>
+          <h2 id="modal-title">Orbital Lock Achieved</h2>
+          <p id="modal-sub">All targets neutralized via gravity slingshot.</p>
+          <div class="modal-stats">
+            <div><span>SHOTS</span><strong id="modal-shots">1</strong></div>
+            <div><span>SECTOR SCORE</span><strong id="modal-score">0</strong></div>
+            <div><span>TOTAL</span><strong id="modal-total">0</strong></div>
+          </div>
+          <div class="modal-actions">
+            <button id="modal-replay" class="btn ghost">REPLAY</button>
+            <button id="modal-next" class="btn primary">NEXT SECTOR</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="sandbox-bar" class="sandbox-bar hidden">
+        <span class="sb-label">PLACE:</span>
+        <button data-kind="0" class="sb-btn active">Planet</button>
+        <button data-kind="1" class="sb-btn">Star</button>
+        <button data-kind="2" class="sb-btn">Black Hole</button>
+        <button data-kind="3" class="sb-btn">Relay</button>
+        <button data-kind="4" class="sb-btn">Target</button>
+        <span class="sb-hint">Click anywhere on canvas to add a gravity body</span>
+      </div>
+    </main>
+
+    <footer class="controls">
+      <div class="control-group">
+        <label>ANGLE <span id="lbl-angle">-31°</span></label>
+        <input id="rng-angle" type="range" min="-1.45" max="1.45" step="0.01" value="-0.55" />
+      </div>
+      <div class="control-group">
+        <label>POWER <span id="lbl-power">520</span></label>
+        <input id="rng-power" type="range" min="180" max="880" step="1" value="520" />
+      </div>
+      <button id="btn-fire" class="btn fire">LAUNCH [SPACE]</button>
+      <div class="sectors">
+        <button class="sec-btn active" data-sec="0">S1</button>
+        <button class="sec-btn" data-sec="1">S2</button>
+        <button class="sec-btn" data-sec="2">S3</button>
+        <button class="sec-btn" data-sec="3">S4</button>
+        <button class="sec-btn" data-sec="4">S5</button>
+        <button class="sec-btn" data-sec="5">S6</button>
+        <button id="btn-proc" class="sec-btn proc">PROC</button>
+      </div>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
